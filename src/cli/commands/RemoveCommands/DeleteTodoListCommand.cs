@@ -7,7 +7,7 @@ namespace fnote.src.cli.commands.RemoveCommands;
 
 public class DeleteTodoListCommandSettings : CommandSettings
 {
-    [CommandOption("-t|--title")]
+    [CommandOption("-n|--name")]
     public string? Title{get;init;}
 
     [CommandOption("-i|--id")]

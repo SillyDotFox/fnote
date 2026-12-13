@@ -2,6 +2,7 @@ using System;
 using fnote.data;
 using fnote.data.models;
 using fnote.src.features;
+using Spectre.Console;
 
 namespace fnote.features.notes;
 
@@ -30,6 +31,22 @@ public class NoteService
             WorkspaceService.UpdateIds(AppCore.NotesData.Items);
             SaveManager.Save<NotesCollection>(AppCore.NotesData);
         }
+    }
+
+    public static void Open(Note note)
+    {
+        AnsiConsole.Clear();
+        AnsiConsole.MarkupLine($"[bold red]{note.Title}[/]");
+        AnsiConsole.MarkupLine("Нажмите Enter чтобы сохранить заметку.");
+        var body = AnsiConsole.Prompt(
+            new TextPrompt<string>("> ")
+            .DefaultValue(note.Body)
+            .EditableDefaultValue(true)
+            .ShowDefaultValue(false)
+        );
+        note.Body = body;
+        SaveManager.Save<NotesCollection>(AppCore.NotesData);
+        
     }
 
     // private static void UpdateIds()

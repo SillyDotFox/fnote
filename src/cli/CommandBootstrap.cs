@@ -1,5 +1,6 @@
 using System;
 using fnote.features.notes;
+using fnote.src.cli.commands.ListCommands;
 using fnote.src.cli.commands.NewCommands;
 using fnote.src.cli.commands.RemoveCommands;
 using Spectre.Console.Cli;
@@ -40,6 +41,15 @@ public class CommandBootstrap
                 branch.AddCommand<DeleteTodoListCommand>("todo")
                     .WithDescription("Удалить список задач")
                     .WithExample("");
+            });
+
+            config.AddBranch("list", branсh =>
+            {
+                branсh.SetDescription("");
+                branсh.SetDefaultCommand<ListCommand>();
+                branсh.AddCommand<NoteListCommand>("note");
+                
+
             });
             
         });

@@ -8,7 +8,7 @@ namespace fnote.src.cli.commands.RemoveCommands;
 
 public sealed class DeleteNoteCommandSettings : CommandSettings
 {
-    [CommandOption("-t|--title")]
+    [CommandOption("-n|--name")]
     public string? Title{get;init;}
 
 
