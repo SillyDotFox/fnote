@@ -22,6 +22,11 @@ public class CommandBootstrap
                 branch.AddCommand<NewNoteCommand>("note")
                     .WithDescription("Создать новую заметку")
                     .WithExample("new","note","--name", "Сходить в магазин", "\"Купить молоко\"", "--tag", "покупки");
+
+
+                branch.AddCommand<NewTodoListCommand>("todo")
+                    .WithDescription("")
+                    .WithExample("");
             });
 
             config.AddBranch("delete", branch =>
@@ -29,9 +34,12 @@ public class CommandBootstrap
                 branch.SetDescription("Удаляет заметку или список задач");
                 branch.AddCommand<DeleteNoteCommand>("note")
                     .WithDescription("Удалить заметку")
-                    .WithExample("delete","note", "--title", "\"Купить молоко\"")
-                    .WithExample("delete", "note", "--id", "0")
-                    .WithExample("delete", "note");
+                    .WithExample("delete","note", "--title", "\"Купить молоко\"");
+                    
+
+                branch.AddCommand<DeleteTodoListCommand>("todo")
+                    .WithDescription("Удалить список задач")
+                    .WithExample("");
             });
             
         });

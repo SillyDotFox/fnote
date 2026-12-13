@@ -102,6 +102,11 @@ public class DeleteNoteCommand : Command<DeleteNoteCommandSettings>
             promt.AddChoice(cancelOption);
 
             var selectedNote = AnsiConsole.Prompt(promt);
+            if (selectedNote.Id == -1)
+            {
+                AnsiConsole.MarkupLine("[grey]Удаление отменено.[/]");
+                return 0;
+            }
 
             NoteService.DeleteNote(selectedNote.Title);
             AnsiConsole.MarkupLine($"[green]Заметка «{selectedNote.Title.EscapeMarkup()}» успешно удалена.[/]");
